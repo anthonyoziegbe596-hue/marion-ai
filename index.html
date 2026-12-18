@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05030e">
+  <title>Marion AI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="welcome" class="screen welcome">
+    <header class="topbar">
+      <div class="brand"><span>✦</span> MARION AI</div>
+      <span class="version">YOUR AI ASSISTANT</span>
+    </header>
+
+    <section class="hero">
+      <div class="orb">
+        <div class="orb-core"></div>
+      </div>
+      <p class="eyebrow">INTELLIGENCE. SIMPLIFIED.</p>
+      <h1>Smarter AI for<br>Better Conversations</h1>
+      <p class="description">
+        Meet your personal AI assistant.<br>
+        Everything you need, in one place.
+      </p>
+      <button class="primary" onclick="openDashboard()">Get Started</button>
+      <button class="secondary" onclick="showScreen('signin')">Sign In</button>
+      <p class="footer-text">Powered by possibilities.</p>
+    </section>
+  </main>
+
+  <main id="dashboard" class="screen dashboard hidden">
+    <header class="topbar">
+      <div class="brand"><span>✦</span> MARION AI</div>
+      <button class="profile" onclick="showScreen('settings')">●</button>
+    </header>
+
+    <section class="welcome-text">
+      <p class="eyebrow">YOUR PERSONAL ASSISTANT</p>
+      <h1>Hello, Welcome!</h1>
+      <p>What would you like to do today?</p>
+    </section>
+
+    <div class="feature-banner">
+      <div class="banner-orb">✦</div>
+      <div>
+        <h2>Meet Marion AI</h2>
+        <p>Your intelligent assistant is ready.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Explore AI Tools</h2>
+
+    <section class="tools">
+      <button class="tool" onclick="showScreen('chat')">
+        <span class="tool-icon">✦</span>
+        <strong>AI Chat</strong>
+        <small>Chat with Marion AI</small>
+      </button>
+
+      <button class="tool" onclick="showScreen('visual')">
+        <span class="tool-icon">▧</span>
+        <strong>Visual Creation</strong>
+        <small>Explore image creation</small>
+      </button>
+
+      <button class="tool" onclick="showScreen('video')">
+        <span class="tool-icon">🎬</span>
+        <strong>Video Creator</strong>
+        <small>Create AI films and edit videos</small>
+      </button>
+
+      <button class="tool" onclick="showScreen('appbuilder')">
+        <span class="tool-icon">📱</span>
+        <strong>AI App Builder</strong>
+        <small>Create and build installable apps</small>
+      </button>
+
+      <button class="tool" onclick="showScreen('documents')">
+        <span class="tool-icon">▤</span>
+        <strong>Document Builder</strong>
+        <small>Create your documents</small>
+      </button>
+
+      <button class="tool" onclick="showScreen('meetings')">
+        <span class="tool-icon">◷</span>
+        <strong>Meeting Planner</strong>
+        <small>Organize your plans</small>
+      </button>
+
+      <button class="tool" onclick="showScreen('notes')">
+        <span class="tool-icon">✎</span>
+        <strong>Note Organizer</strong>
+        <small>Keep your ideas together</small>
+      </button>
+
+      <button class="tool" onclick="showScreen('history')">
+        <span class="tool-icon">◉</span>
+        <strong>Chat History</strong>
+        <small>View your conversations</small>
+      </button>
+    </section>
+
+    <button class="secondary settings-button"
+      onclick="showScreen('settings')">⚙ Settings</button>
+  </main>
+
+  <main id="chat" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand"><span>✦</span> MARION AI</div>
+    </header>
+    <h1>AI Chat</h1>
+    <label class="marion-voice-setting">
+      <input type="checkbox" class="marion-voice-reply-toggle" checked>
+      <span>🔊 Voice replies</span>
+    </label>
+    <div id="chatMessages" class="messages">
+      <div class="bubble">Hello! Welcome to Marion AI. Your chat interface is ready.</div>
+    </div>
+    <label for="aiProvider">AI provider</label>
+    <select id="aiProvider">
+      <option value="gemini">Gemini</option>
+      <option value="openrouter">OpenRouter</option>
+    </select>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" placeholder="Message Marion AI..." required>
+      <button type="button" id="chatMicButton" aria-label="Speak to Marion">🎙️</button>
+      <button class="primary" type="submit">Send</button>
+    </form>
+    <p class="notice">AI replies will be connected after API setup.</p>
+  </main>
+
+  <main id="visual" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+
+    <h1>Visual Creation</h1>
+    <p>Turn your imagination into images with Marion AI.</p>
+
+    <section class="setting-card">
+      <h2>✦ AI Image Generator</h2>
+      <textarea id="imagePrompt"
+        placeholder="Describe the image you want Marion to create..."></textarea>
+      <button class="primary" id="generateImageButton"
+        onclick="generateMarionImage()">Generate Image</button>
+      <p id="imageStatus" class="notice"></p>
+    </section>
+
+    <section class="setting-card">
+      <h2>Your Generated Image</h2>
+      <div id="imageResult">Your generated image will appear here.</div>
+    </section>
+  </main>
+
+  <main id="video" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+
+    <h1>Video Creator</h1>
+    <p>Create AI films or edit your own videos.</p>
+
+    <section class="setting-card">
+      <h2>🎬 AI Film Studio</h2>
+      <p>Turn a story idea into a film with planned scenes.</p>
+      <textarea id="aiFilmPrompt" placeholder="Describe the film you want to create..."></textarea>
+      <button class="primary" id="createFilmButton" onclick="createMarionFilm()">Create AI Film</button>
+    <p id="filmStatus" class="notice">Ready to create your film.</p>
+    <div id="filmResult"></div>
+    </section>
+
+    <section class="setting-card">
+      <h2>🎞️ Normal Video Editor</h2>
+      <p>Choose your own media to prepare a video project.</p>
+      <label for="videoFiles">Select videos, photos or audio</label>
+      <input id="videoFiles" type="file" accept="video/*,image/*,audio/*" multiple>
+      <div id="videoMediaList" class="notice">No media selected yet.</div>
+      <button class="secondary" onclick="previewVideoMedia()">Open Editor</button>
+      <h3>Media Preview</h3>
+      <div id="videoPreview" class="video-preview">
+        Select media and open the editor to preview it.
+      </div>
+    </section>
+  </main>
+
+  <main id="appbuilder" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+
+    <h1>AI App Builder</h1>
+    <p>Describe your idea and let Marion AI help create your app.</p>
+
+    <section class="setting-card">
+      <h2>📱 Create a New App</h2>
+
+      <label for="appName">App name</label>
+      <input id="appName" type="text" placeholder="e.g. My Music App">
+
+      <label for="appPlatform">App platform</label>
+      <select id="appPlatform">
+        <option value="android">Android app</option>
+        <option value="web">Web app</option>
+      </select>
+
+      <label for="appPrompt">Describe the app you want</label>
+      <textarea id="appPrompt" rows="6"
+        placeholder="Describe what your app should look like, what buttons it needs, and what it should do..."></textarea>
+
+      <button class="primary" id="generateAppButton"
+        onclick="generateMarionApp()">✨ Generate My App</button>
+
+      <p id="appBuilderStatus" class="notice">
+        Ready to create your app.
+      </p>
+    </section>
+
+    <section class="setting-card">
+      <h2>Generated App Code</h2>
+      <pre id="appCodeOutput">Your generated app code will appear here.</pre>
+    </section>
+
+    <section class="setting-card">
+      <h2>App Preview</h2>
+      <div id="appPreview">
+        Your app preview will appear here.
+      </div>
+    </section>
+
+    <section class="setting-card">
+      <h2>Installable App</h2>
+      <p>Your generated app is saved with its own home-screen installation support.</p>
+      <div id="appBuildStatus" class="notice">
+        Generate an app to receive its own installation address.
+      </div>
+    </section>
+  </main>
+
+  <main id="documents" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+    <h1>Document Builder</h1>
+    <input id="docTitle" placeholder="Document title">
+
+    <section class="setting-card">
+      <h2>✦ Gemini Document Writer</h2>
+      <textarea id="docPrompt" placeholder="Describe the document Gemini should write..."></textarea>
+      <button class="primary" onclick="generateDocument()">Write with Gemini</button>
+      <p id="docAiStatus" class="notice"></p>
+    </section>
+
+    <textarea id="docContent" placeholder="Write your document..."></textarea>
+    <button class="primary" onclick="saveDocument()">Save Document</button>
+    <button class="secondary" onclick="downloadDocument()">Download Document</button>
+    <p id="docStatus" class="notice"></p>
+    <h2>Saved Documents</h2>
+    <div id="savedDocuments"></div>
+  </main>
+
+  <main id="meetings" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+    <h1>Meeting Planner</h1>
+    <input id="meetingTitle" placeholder="Meeting title">
+    <input id="meetingDate" type="datetime-local">
+    <textarea id="meetingNotes" placeholder="Meeting notes..."></textarea>
+    <button class="primary" onclick="saveMeeting()">Save Meeting</button>
+    <p id="meetingStatus" class="notice"></p>
+  </main>
+
+  <main id="notes" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+    <h1>Note Organizer</h1>
+    <textarea id="noteInput" placeholder="Write a note..."></textarea>
+    <button class="primary" onclick="saveNote()">Save Note</button>
+    <div id="noteList"></div>
+  </main>
+
+  <main id="history" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+    <h1>Chat History</h1>
+    <button class="secondary" onclick="deleteAllHistory()">
+      Delete All History
+    </button>
+    <div id="historyList"></div>
+  </main>
+
+  <main id="settings" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('dashboard')">←</button>
+      <div class="brand">MARION AI</div>
+    </header>
+    <h1>Settings</h1>
+    <div class="setting-card">
+      <strong>Appearance</strong>
+      <p>Dark purple and blue theme</p>
+    </div>
+    <div class="setting-card">
+      <strong>AI Services</strong>
+      <p>Not connected yet. API setup comes later.</p>
+    </div>
+    <div class="setting-card">
+      <strong>About Marion AI</strong>
+      <p>Version 1.0</p>
+    </div>
+  </main>
+
+  <main id="signin" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('welcome')">←</button>
+      <div class="brand">✦ MARION AI</div>
+    </header>
+    <h1>Welcome Back</h1>
+    <p>Sign in to your Marion AI account.</p>
+    <input id="loginUsername" type="text" placeholder="Username or email" autocomplete="username">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="primary" onclick="loginUser()">Sign In</button>
+    <p>New to Marion AI? <button class="secondary" onclick="showScreen('signup')">Create Account</button></p>
+    <p id="loginStatus" class="notice"></p>
+  </main>
+
+  <main id="signup" class="screen page hidden">
+    <header class="topbar">
+      <button class="back" onclick="showScreen('signin')">←</button>
+      <div class="brand">✦ MARION AI</div>
+    </header>
+    <h1>Create Account</h1>
+    <p>Create your private Marion AI account.</p>
+    <input id="signupUsername" type="text" placeholder="Choose a username" autocomplete="username">
+    <input id="signupPassword" type="password" placeholder="Create password (8 characters minimum)" autocomplete="new-password">
+    <input id="signupConfirm" type="password" placeholder="Confirm password" autocomplete="new-password">
+    <button class="primary" onclick="signupUser()">Create Account</button>
+    <p>Already registered? <button class="secondary" onclick="showScreen('signin')">Sign In</button></p>
+    <p id="signupStatus" class="notice"></p>
+  </main>
+
+
+  <button id="marionFloatingOrb" class="marion-floating-orb"
+          onclick="toggleMarionAssistant()" aria-label="Open Marion Assistant">
+    <span></span>
+  </button>
+
+  <section id="marionAssistantPanel" class="marion-assistant-panel hidden">
+    <header>
+      <strong>✦ MARION ASSISTANT</strong>
+      <button onclick="toggleMarionAssistant()">×</button>
+    </header>
+    <label class="marion-voice-setting">
+      <input type="checkbox" class="marion-voice-reply-toggle" checked>
+      <span>🔊 Voice replies</span>
+    </label>
+    <div class="marion-assistant-content">
+      <div class="orb"><div class="orb-core"></div></div>
+      <h2>Hello! I'm Marion.</h2>
+      <p>Your personal AI assistant is ready.</p>
+    </div>
+
+    <div id="marionVoiceMessages" class="marion-voice-messages">
+      <div class="bubble">Hello! You can talk to me or type a message.</div>
+    </div>
+
+
+    <form id="marionVoiceForm" class="marion-voice-form">
+      <input id="marionVoiceInput" type="text"
+             placeholder="Talk to Marion..." autocomplete="off">
+      <button type="button" id="marionMicButton"
+              aria-label="Start voice input">🎙️</button>
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

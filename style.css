@@ -1,0 +1,467 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #05030e;
+  --panel: #100d24;
+  --purple: #8057ff;
+  --blue: #3439c9;
+  --white: #ffffff;
+  --muted: #aaa5c2;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+.screen {
+  min-height: 100vh;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at 50% 28%, #24175b 0%, transparent 48%),
+    linear-gradient(160deg, #090619, #03030a);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: var(--purple);
+  font-size: 27px;
+}
+
+.version, .eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b7a5ff;
+}
+
+.hero {
+  max-width: 520px;
+  margin: auto;
+  text-align: center;
+  padding-top: 30px;
+}
+
+.orb {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: 35px auto;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #a58aff 0%, #5731ca 30%, #171044 60%, transparent 72%);
+  box-shadow: 0 0 65px #7445ff88;
+  animation: float 4s ease-in-out infinite;
+}
+
+.orb-core {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #e5d8ff, #7955ff 35%, #160d49 75%);
+  box-shadow: inset -15px -15px 35px #03020c, 0 0 40px #9c76ff;
+  border: 2px solid #c6b1ff;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 15px 0;
+}
+
+.description, .welcome-text p, .page p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.primary, .secondary {
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 30px;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(100deg, #9a70ff, #4546d7);
+  color: white;
+  box-shadow: 0 5px 25px #6540ff55;
+}
+
+.secondary {
+  color: white;
+  background: #17122d;
+  border: 1px solid #5942a5;
+}
+
+.footer-text, .notice {
+  color: #8e86aa;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.welcome-text {
+  margin: 35px 0 20px;
+}
+
+.feature-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #403071;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #20144b, #100d24);
+}
+
+.feature-banner h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.feature-banner p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.banner-orb {
+  color: #c1aaff;
+  font-size: 38px;
+  text-shadow: 0 0 25px #9a70ff;
+}
+
+.section-title {
+  font-size: 18px;
+  margin: 30px 0 15px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tool {
+  text-align: left;
+  color: white;
+  background: var(--panel);
+  border: 1px solid #30254e;
+  border-radius: 17px;
+  padding: 17px 13px;
+  min-height: 135px;
+  cursor: pointer;
+}
+
+.tool-icon {
+  display: block;
+  color: #a78bff;
+  font-size: 26px;
+  margin-bottom: 13px;
+}
+
+.tool strong, .tool small {
+  display: block;
+}
+
+.tool small {
+  color: var(--muted);
+  margin-top: 7px;
+  line-height: 1.4;
+}
+
+.settings-button {
+  margin-top: 22px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.page h1 {
+  margin-top: 25px;
+}
+
+.back, .profile {
+  background: #17122d;
+  color: white;
+  border: 1px solid #5942a5;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #403071;
+  background: #100d24;
+  color: white;
+  font: inherit;
+  outline: none;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--purple);
+}
+
+.messages {
+  flex: 1;
+  min-height: 180px;
+  padding: 10px 0;
+  overflow-y: auto;
+}
+
+.bubble, .setting-card {
+  background: var(--panel);
+  border: 1px solid #30254e;
+  padding: 16px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chat-form input {
+  min-width: 0;
+}
+
+.chat-form button {
+  width: auto;
+  min-width: 85px;
+  margin: 0;
+}
+
+@media (min-width: 650px) {
+  .dashboard, .page {
+    max-width: 850px;
+    margin: auto;
+  }
+
+  .tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Marion floating assistant */
+.marion-floating-orb {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  width: 68px;
+  height: 68px;
+  border: 2px solid #c6b1ff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #e5d8ff, #7955ff 38%, #160d49 78%);
+  box-shadow: 0 0 20px #9c76ff, 0 0 45px #7445ff88;
+  z-index: 9999;
+  animation: float 4s ease-in-out infinite;
+}
+
+.marion-floating-orb span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 18px white;
+}
+
+.marion-assistant-panel {
+  position: fixed;
+  right: 15px;
+  bottom: 105px;
+  width: min(340px, calc(100vw - 30px));
+  min-height: 350px;
+  padding: 18px;
+  border: 1px solid #7955ff;
+  border-radius: 22px;
+  background: #100b20;
+  color: white;
+  box-shadow: 0 0 35px #7445ff66;
+  z-index: 9998;
+}
+
+.marion-assistant-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.marion-assistant-panel header button {
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 28px;
+}
+
+.marion-assistant-content {
+  text-align: center;
+  padding-top: 25px;
+}
+
+.marion-assistant-content .orb {
+  width: 130px;
+  height: 130px;
+  margin: 10px auto;
+}
+
+.marion-assistant-content .orb-core {
+  width: 75px;
+  height: 75px;
+}
+
+/* Marion voice conversation */
+.marion-voice-messages {
+  max-height: 170px;
+  overflow-y: auto;
+  margin-top: 15px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.marion-voice-messages .bubble {
+  background: #241747;
+  border: 1px solid #6844b5;
+  border-radius: 13px;
+  padding: 10px;
+  color: white;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.marion-voice-form {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.marion-voice-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #7955ff;
+  border-radius: 12px;
+  background: #1a1230;
+  color: white;
+}
+
+.marion-voice-form button {
+  min-width: 43px;
+  border: 0;
+  border-radius: 12px;
+  background: #7955ff;
+  color: white;
+  font-size: 19px;
+}
+
+/* Marion shared voice controls */
+.marion-voice-setting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  color: #e9e5ff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.marion-voice-setting input {
+  width: 18px;
+  height: 18px;
+  accent-color: #a855f7;
+}
+
+#chatMicButton,
+#marionMicButton {
+  border: 1px solid #7544bd;
+  border-radius: 12px;
+  padding: 9px 13px;
+  background: #21143b;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#chatMicButton:active,
+#marionMicButton:active {
+  background: #6035a0;
+}
+
+#aiProvider {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 12px;
+  border: 1px solid #514477;
+  border-radius: 12px;
+  background: #171329;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* Marion AI PWA Install Button */
+#marion-install-button {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 99999;
+  padding: 13px 20px;
+  border: 1px solid #398cff;
+  border-radius: 30px;
+  background: #102b58;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 100, 255, 0.35);
+}
+
+#marion-install-button:active {
+  transform: scale(0.96);
+}
+

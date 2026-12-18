@@ -1,0 +1,41 @@
+# Private credentials
+.env
+.env.*
+!.env.example
+marion_secret.txt
+gemini_key.txt
+openrouter_key.txt
+cloudflare_account_id.txt
+cloudflare_token.txt
+
+# User data and generated content
+marion_users.db
+marion_users.db-*
+generated_apps/
+generated_films/
+
+# Logs and temporary files
+*.log
+__pycache__/
+*.py[cod]
+
+# Deployment backups
+deployment-backup/
+pwa-appbuilder-backup/
+pwa-backup/
+*.backup
+*.before-*
+*.appbuilder-backup
+*.film-backup
+*.voice-backup
+
+# Android build experiments
+gradle-check/
+
+# Local test media
+marion_test.mp4
+marion_voice_test.wav
+
+# Python environments
+.venv/
+venv/
